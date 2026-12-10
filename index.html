@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="es-CO">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Querido Niño Dios · Carta de Navidad 2026</title>
+    <meta name="description" content="Mi carta al Niño Dios: la lista de regalos de esta Navidad, con fotos, tallas y links." />
+    <meta name="theme-color" content="#4a0c17" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_CO" />
+    <meta property="og:title" content="Querido Niño Dios ✶" />
+    <meta property="og:description" content="Te dejo mi carta con todo organizado: fotos, tallas y links. Llega antes del 24." />
+    <meta property="og:image" content="%SITE_URL%/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="%SITE_URL%/og.jpg" />
+  </head>
+  <body>
+    <a class="skip" href="#carta">Saltar a la carta</a>
+
+    <!-- Barra superior (aparece después del sobre) -->
+    <header class="topbar" aria-label="Navegación">
+      <a class="topbar-title" href="#carta">Querido <em>Niño Dios</em></a>
+      <span class="topbar-chapter" aria-live="polite"><span class="tc-num"></span><span class="tc-name"></span></span>
+      <button class="topbar-list" type="button" data-open-list>
+        <span>La lista</span><span class="topbar-count">12</span>
+      </button>
+      <span class="topbar-progress" aria-hidden="true"></span>
+    </header>
+
+    <main>
+      <!-- ─────────────── El sobre ─────────────── -->
+      <section class="hero" id="inicio" aria-label="Sobre de la carta">
+        <div class="hero-pin">
+          <svg class="garland" aria-hidden="true"></svg>
+          <div class="hero-meta">
+            <span>Navidad · 2026</span>
+            <span>Correo especial al pesebre</span>
+          </div>
+
+          <div class="scene">
+            <div class="env-float">
+              <div class="envelope">
+                <!-- frente -->
+                <div class="env-front">
+                  <div class="env-airmail" aria-hidden="true"></div>
+                  <div class="env-stamp" data-stamp></div>
+                  <div class="env-postmark" data-postmark></div>
+                  <div class="env-address">
+                    <span class="addr-to">Para:</span>
+                    <span class="addr-name">el Niño Dios</span>
+                    <span class="addr-line">Pesebre de la sala, al ladito de la mula y el buey</span>
+                    <span class="addr-line">Belén — vía Colombia</span>
+                  </div>
+                  <span class="env-urgent">Urgente · antes del 24</span>
+                </div>
+                <!-- reverso -->
+                <div class="env-back">
+                  <div class="env-wall"></div>
+                  <div class="env-letter">
+                    <div class="el-lines"></div>
+                    <div class="el-content">
+                      <span class="el-date">Diciembre de 2026</span>
+                      <span class="el-greet">Querido Niño Dios:</span>
+                      <span class="el-scribble"></span>
+                      <span class="el-scribble s2"></span>
+                      <span class="el-scribble s3"></span>
+                    </div>
+                  </div>
+                  <svg class="env-pocket" viewBox="0 0 155 100" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M0 0 L77.5 56 L0 100 Z" fill="#ecdfc8" />
+                    <path d="M155 0 L77.5 56 L155 100 Z" fill="#e9dbc2" />
+                    <path d="M0 100 L77.5 46 L155 100 Z" fill="#f1e6d2" />
+                    <path d="M0 100 L77.5 46 L155 100" fill="none" stroke="#c9b693" stroke-opacity=".55" stroke-width=".35" />
+                    <path d="M0 0 L77.5 56 L155 0" fill="none" stroke="#c9b693" stroke-opacity=".4" stroke-width=".3" />
+                  </svg>
+                  <div class="env-flap">
+                    <div class="flap-out"></div>
+                    <div class="flap-in"></div>
+                  </div>
+                  <button class="env-seal" type="button" data-open-letter aria-label="Romper el sello y abrir la carta"></button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-hint">
+            <button type="button" class="hint-btn" data-open-letter>
+              <span class="hint-text">Desliza para abrir la carta</span>
+              <span class="hint-line" aria-hidden="true"></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ─────────────── La carta ─────────────── -->
+      <section class="letter-sec" id="carta" aria-label="La carta">
+        <article class="letter" data-letter></article>
+      </section>
+
+      <div class="marquee" aria-hidden="true"><div class="marquee-track" data-marquee></div></div>
+
+      <!-- ─────────────── Los regalos ─────────────── -->
+      <div class="chapters" data-chapters></div>
+
+      <!-- ─────────────── Despedida ─────────────── -->
+      <section class="closing" id="firma" aria-label="Despedida" data-closing></section>
+    </main>
+
+    <!-- La lista resumida -->
+    <dialog class="drawer" data-list aria-label="La lista resumida">
+      <div class="drawer-inner" data-lenis-prevent>
+        <header class="drawer-head">
+          <div>
+            <p class="drawer-kicker">Para el Niño Dios (y sus ayudantes)</p>
+            <h2 class="drawer-title">La lista, <em>resumida</em></h2>
+          </div>
+          <button class="icon-btn" type="button" data-close aria-label="Cerrar la lista">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg>
+          </button>
+        </header>
+        <p class="drawer-help">Marca lo que ya esté apartado para que nadie lo repita. Se guarda en este celular o computador.</p>
+        <div class="drawer-progress"><span data-done>0</span> de <span data-total>12</span> apartados <span class="dp-bar"><i></i></span></div>
+        <div class="drawer-list" data-list-items></div>
+        <footer class="drawer-foot">
+          <button class="btn btn-ghost" type="button" data-share>Compartir la carta</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- Detalle de cada regalo -->
+    <dialog class="modal" data-modal aria-label="Detalle del regalo">
+      <div class="modal-inner" data-lenis-prevent data-modal-body></div>
+    </dialog>
+
+    <div class="cursor-label" aria-hidden="true">Ver más</div>
+    <div class="toast" role="status" aria-live="polite"></div>
+    <canvas class="confetti" aria-hidden="true"></canvas>
+
+    <noscript><p class="noscript">Esta carta necesita JavaScript para abrirse. ✶</p></noscript>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
