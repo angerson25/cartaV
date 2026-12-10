@@ -240,20 +240,6 @@ export const gifts = [
     url: search('collar estilo Messika Move plata Colombia'),
     search: true,
   },
-  {
-    id: 'topos',
-    chapter: 'accesorios',
-    kind: 'sketch',
-    sketch: 'studs',
-    name: 'Topos de plata',
-    sub: 'con esmeralda de 4 mm',
-    brand: 'Plata 925',
-    color: 'Verde esmeralda',
-    desc: 'Chiquitos y delicados: plata con una esmeralda redonda de 4 mm, que brille sin hacer bulla.',
-    note: 'chiquiticos, de 4 mm',
-    url: search('topos plata esmeralda 4mm Colombia'),
-    search: true,
-  },
 ];
 
 export const formatPrice = (n) =>

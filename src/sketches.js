@@ -1,98 +1,7 @@
-// Ilustraciones dibujadas a mano (SVG): bocetos, sello de cera, estampilla, flechas y garabatos.
+// Ilustraciones dibujadas a mano (SVG): sello de cera, estampilla, matasellos, flechas y garabatos.
 
 let uid = 0;
 const id = (p) => `${p}-${++uid}`;
-
-const roughFilter = (fid, scale = 2, seed = 3) => `
-  <filter id="${fid}" x="-5%" y="-5%" width="110%" height="110%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${seed}" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>
-  </filter>`;
-
-const washFilter = (fid, seed = 8) => `
-  <filter id="${fid}" x="-20%" y="-20%" width="140%" height="140%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="3" seed="${seed}" result="n"/>
-    <feDisplacementMap in="SourceGraphic" in2="n" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation="0.8"/>
-  </filter>`;
-
-/* ───────────────────────── Boceto: topos de esmeralda ───────────────────────── */
-export function studsSketch() {
-  const r = id('r'), w = id('w'), g = id('g'), s = id('s'), g2 = id('g');
-  const facets = (cx, cy, R, rx = 1, ry = 1) => {
-    const inner = [], outer = [];
-    for (let i = 0; i < 8; i++) {
-      const a = (Math.PI / 4) * i + Math.PI / 8;
-      inner.push([cx + Math.cos(a) * R * 0.52 * rx, cy + Math.sin(a) * R * 0.52 * ry]);
-      outer.push([cx + Math.cos(a) * R * rx, cy + Math.sin(a) * R * ry]);
-    }
-    let d = 'M' + inner.map((p) => p.join(' ')).join(' L') + ' Z ';
-    inner.forEach((p, i) => (d += `M${p[0]} ${p[1]} L${outer[i][0]} ${outer[i][1]} `));
-    return d;
-  };
-  const prongs = (cx, cy, R) =>
-    [45, 135, 225, 315]
-      .map((deg) => {
-        const a = (deg * Math.PI) / 180;
-        return `<ellipse cx="${cx + Math.cos(a) * R}" cy="${cy + Math.sin(a) * R}" rx="6" ry="7.5" transform="rotate(${deg + 90} ${cx + Math.cos(a) * R} ${cy + Math.sin(a) * R})"/>`;
-      })
-      .join('');
-  return `
-  <svg class="sketch sketch-studs" viewBox="0 0 340 280" role="img" aria-label="Dibujo de unos topos de plata con esmeralda">
-    <defs>
-      ${roughFilter(r, 1.6, 6)}
-      ${washFilter(w, 21)}
-      <radialGradient id="${g}" cx="38%" cy="34%" r="70%">
-        <stop offset="0" stop-color="#6fd3a2"/>
-        <stop offset=".35" stop-color="#1d8a5c"/>
-        <stop offset=".8" stop-color="#0a5236"/>
-        <stop offset="1" stop-color="#053322"/>
-      </radialGradient>
-      <radialGradient id="${g2}" cx="40%" cy="30%" r="75%">
-        <stop offset="0" stop-color="#5cc394"/>
-        <stop offset=".45" stop-color="#16774f"/>
-        <stop offset="1" stop-color="#04301f"/>
-      </radialGradient>
-      <linearGradient id="${s}" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#f4f5f6"/>
-        <stop offset=".5" stop-color="#b9c0c4"/>
-        <stop offset="1" stop-color="#8b9397"/>
-      </linearGradient>
-    </defs>
-    <ellipse cx="170" cy="150" rx="140" ry="92" fill="#cfe6d9" opacity=".7" filter="url(#${w})"/>
-
-    <!-- topo de frente -->
-    <g class="stud stud-front">
-      <circle cx="108" cy="150" r="44" fill="url(#${s})" stroke="#2b1d17" stroke-width="1.6" filter="url(#${r})"/>
-      <g fill="url(#${s})" stroke="#2b1d17" stroke-width="1.3">${prongs(108, 150, 37)}</g>
-      <circle cx="108" cy="150" r="34" fill="url(#${g})"/>
-      <path d="${facets(108, 150, 34)}" fill="none" stroke="#e8fff3" stroke-opacity=".38" stroke-width=".9"/>
-      <ellipse cx="96" cy="137" rx="9" ry="5" fill="#fff" opacity=".7" transform="rotate(-30 96 137)"/>
-      <circle cx="108" cy="150" r="34" fill="none" stroke="#2b1d17" stroke-width="1.4" filter="url(#${r})"/>
-    </g>
-
-    <!-- topo de lado, con el broche -->
-    <g class="stud stud-side">
-      <path d="M244 160 L244 238" stroke="#7d868b" stroke-width="4.5" stroke-linecap="round"/>
-      <path d="M244 160 L244 238" stroke="#2b1d17" stroke-width="1.2" fill="none" filter="url(#${r})"/>
-      <path d="M226 224 C214 214 214 240 226 232 L244 228 L262 232 C274 240 274 214 262 224 L244 228 Z" fill="url(#${s})" stroke="#2b1d17" stroke-width="1.3" stroke-linejoin="round" filter="url(#${r})"/>
-      <path d="M214 132 Q244 182 274 132" fill="url(#${s})" stroke="#2b1d17" stroke-width="1.4" filter="url(#${r})"/>
-      <path d="M222 134 L230 160 M266 134 L258 160" stroke="#2b1d17" stroke-width="1.1"/>
-      <ellipse cx="244" cy="128" rx="32" ry="20" fill="url(#${g2})"/>
-      <path d="${facets(244, 128, 32, 1, 0.62)}" fill="none" stroke="#e8fff3" stroke-opacity=".35" stroke-width=".9"/>
-      <ellipse cx="233" cy="120" rx="8" ry="3.5" fill="#fff" opacity=".65" transform="rotate(-12 233 120)"/>
-      <ellipse cx="244" cy="128" rx="32" ry="20" fill="none" stroke="#2b1d17" stroke-width="1.4" filter="url(#${r})"/>
-    </g>
-
-    <!-- cota de 4 mm -->
-    <g fill="none" stroke="#6E1423" stroke-width="1.3" stroke-linecap="round">
-      <path d="M74 88 L142 88 M74 82 L74 94 M142 82 L142 94"/>
-      <path class="draw" d="M108 88 L108 106" stroke-dasharray="2 3"/>
-    </g>
-    <text x="108" y="74" text-anchor="middle" class="sk-label">4 mm</text>
-    <text x="244" y="270" text-anchor="middle" class="sk-label sk-small">plata 925</text>
-  </svg>`;
-}
 
 /* ───────────────────────── Sello de cera ───────────────────────── */
 export function waxSeal() {
@@ -193,4 +102,3 @@ export const doodles = {
   circle: `<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="draw" d="M120 8 C60 2 8 16 6 40 C4 66 70 76 120 72 C170 68 196 54 194 36 C192 16 150 6 96 10"/></svg>`,
 };
 
-export const sketches = { studs: studsSketch };

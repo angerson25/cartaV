@@ -12,7 +12,7 @@ import { SplitText } from 'gsap/SplitText';
 import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin';
 
 import { letter, chapters, gifts, formatPrice } from './data.js';
-import { sketches, waxSeal, stamp, postmark, arrow, doodles } from './sketches.js';
+import { waxSeal, stamp, postmark, arrow, doodles } from './sketches.js';
 
 gsap.registerPlugin(ScrollTrigger, SplitText, DrawSVGPlugin);
 ScrollTrigger.config({ ignoreMobileResize: true });
@@ -133,17 +133,12 @@ function figureHtml(g, i, opts = {}) {
   const rot = ((seedR() * 1.8 + 1.2) * (i % 2 ? 1 : -1)).toFixed(2);
   const tapeRot = ((seedR() - 0.5) * 10).toFixed(1);
   const sizes = opts.sizes || '(max-width: 860px) 76vw, 430px';
-  let media = '';
-  if (g.kind === 'sketch') {
-    media = `<div class="fig-media">${sketches[g.sketch]()}</div>`;
-  } else {
-    const [a, b] = g.images;
-    const ar = CUTOUT_RATIO[a];
-    media = `<div class="fig-media" ${ar ? `style="--ar:${ar.toFixed(3)}"` : ''}>
-        ${imgTag(a, 'img-a', giftAlt(g), sizes)}
-        ${b ? imgTag(b, 'img-b', '', sizes) : ''}
-      </div>`;
-  }
+  const [a, b] = g.images;
+  const ar = CUTOUT_RATIO[a];
+  const media = `<div class="fig-media" ${ar ? `style="--ar:${ar.toFixed(3)}"` : ''}>
+      ${imgTag(a, 'img-a', giftAlt(g), sizes)}
+      ${b ? imgTag(b, 'img-b', '', sizes) : ''}
+    </div>`;
   const clip = g.kind === 'photo' && !opts.noClip ? `style="clip-path:${jaggedEdge(i + 3)}"` : '';
   const tape = g.kind !== 'cutout' ? `<span class="tape tape-${g.tape || 'gold'}" style="--tape-rot:${tapeRot}deg" aria-hidden="true"></span>` : '';
   const blob = g.kind === 'cutout' && !opts.noBlob ? `<span class="blob" aria-hidden="true" style="--blob:${opts.blob || 'rgba(220,192,124,.3)'}"></span>` : '';
@@ -155,7 +150,7 @@ function figureHtml(g, i, opts = {}) {
       ${blob}
       <button class="fig-btn" type="button" data-detail="${g.id}" aria-label="Ver detalles: ${giftAlt(g)}">
         <div class="fig-shadow" style="--rot:${g.kind === 'cutout' ? 0 : rot}deg">
-          <div class="fig-cut" ${clip}>${opts.extra || ''}${media}</div>
+          <div class="fig-cut" ${clip}>${media}</div>
         </div>
         ${tape}
       </button>
@@ -227,12 +222,7 @@ function renderChapters() {
         .map((g, k) => {
           const i = globalIndex++;
           const flip = k % 2 === 1;
-          let extra = '';
           let opts = {};
-          if (g.id === 'topos') {
-            extra = '<span class="tag-string" aria-hidden="true"></span>';
-            opts = { figW: '400px' };
-          }
           if (g.id === 'ugg') opts = { figW: '560px', blob: 'rgba(200,150,100,.22)' };
           if (g.id === 'proteina') opts = { figW: '360px', blob: 'rgba(170,190,120,.28)' };
           if (g.id === 'collar') opts = { figW: '430px', noClip: true };
@@ -248,7 +238,7 @@ function renderChapters() {
                   .map(([x, y, s, d]) => `<span class="sparkle" style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;--delay:${d}s" aria-hidden="true">${doodles.sparkle}</span>`)
                   .join('')
               : '';
-          const fig = figureHtml(g, i, { ...opts, extra }).replace('</figure>', `${sparkles}</figure>`);
+          const fig = figureHtml(g, i, opts).replace('</figure>', `${sparkles}</figure>`);
           return `<article class="gift ${flip ? 'is-flip' : ''}" data-gift="${g.id}">${fig}${infoHtml(g)}</article>`;
         })
         .join('');
@@ -286,7 +276,8 @@ function renderClosing() {
 const STORE_KEY = 'carta-nino-dios:apartados';
 const loadDone = () => {
   try {
-    return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
+    const ids = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+    return new Set(ids.filter((id) => gifts.some((g) => g.id === id)));
   } catch {
     return new Set();
   }
@@ -298,7 +289,6 @@ const saveDone = (set) => {
 };
 
 function thumbHtml(g) {
-  if (g.kind === 'sketch') return `<span class="dl-thumb">${sketches[g.sketch]()}</span>`;
   return `<span class="dl-thumb ${g.kind === 'cutout' ? 'is-cutout' : ''}"><img src="${IMG}${g.images[0]}-sm.webp" alt="" loading="lazy" /></span>`;
 }
 
@@ -330,6 +320,7 @@ function updateListProgress() {
   const done = loadDone();
   $('[data-done]').textContent = done.size;
   $('[data-total]').textContent = gifts.length;
+  $('.topbar-count').textContent = gifts.length;
   $('.dp-bar').style.setProperty('--done', done.size / gifts.length);
 }
 
@@ -551,13 +542,11 @@ function chapterAnimations() {
     const tape = $('.tape', gift);
     const noteText = $('.note-text', gift);
     const draws = $$('.fig-note .draw', gift);
-    const sketchDraws = $$('.sketch .draw', gift);
     const infoBits = $$('.gift-info > *, .scent > :not(.gift-fig)', gift);
     const flip = gift.classList.contains('is-flip');
     const cutout = fig.dataset.kind === 'cutout';
 
     if (draws.length) gsap.set(draws, { drawSVG: '0%' });
-    if (sketchDraws.length) gsap.set(sketchDraws, { drawSVG: '0%' });
 
     const tl = gsap.timeline({ scrollTrigger: { trigger: gift, start: 'top 78%', once: true } });
     tl.from(btn, {
@@ -570,7 +559,6 @@ function chapterAnimations() {
       ease: 'power3.out',
     });
     if (tape) tl.fromTo(tape, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: 0.45, ease: 'power2.out' }, 0.75);
-    if (sketchDraws.length) tl.to(sketchDraws, { drawSVG: '100%', duration: 1.6, stagger: 0.12, ease: 'power1.inOut' }, 0.5);
     if (infoBits.length) tl.from(infoBits, { y: 34, opacity: 0, duration: 0.95, stagger: 0.07, ease: 'power3.out' }, 0.2);
     if (noteText) tl.fromTo(noteText, { clipPath: 'inset(-40% 100% -40% 0)' }, { clipPath: 'inset(-40% 0% -40% 0)', duration: 0.9, ease: 'power1.inOut' }, 1.05);
     if (draws.length) tl.to(draws, { drawSVG: '100%', duration: 0.5, stagger: 0.32, ease: 'power1.inOut' }, 1.35);
@@ -723,13 +711,10 @@ function setupModal() {
     if (!t) return;
     const g = gifts.find((x) => x.id === t.dataset.detail);
     if (!g) return;
-    const mainCls = g.kind === 'sketch' ? 'is-sketch' : g.kind === 'cutout' ? 'is-contain' : '';
-    const main =
-      g.kind === 'sketch'
-        ? sketches[g.sketch]()
-        : `<img src="${IMG}${g.images[0]}.webp" alt="${giftAlt(g)}" data-main />`;
+    const mainCls = g.kind === 'cutout' ? 'is-contain' : '';
+    const main = `<img src="${IMG}${g.images[0]}.webp" alt="${giftAlt(g)}" data-main />`;
     const thumbs =
-      g.kind !== 'sketch' && g.images.length > 1
+      g.images.length > 1
         ? `<div class="md-thumbs">${g.images
             .map((im, k) => `<button class="md-thumb ${k ? '' : 'is-active'}" type="button" data-thumb="${im}" aria-label="Foto ${k + 1}"><img src="${IMG}${im}-sm.webp" alt="" /></button>`)
             .join('')}</div>`
@@ -749,7 +734,6 @@ function setupModal() {
         ${g.flag ? `<p class="gift-flag"><b>!</b>${g.flag}</p>` : ''}
         ${actionsHtml(g, false)}
       </div>`;
-    $$('.sketch .draw', body).forEach((p) => p.removeAttribute('style'));
     openDialog(dlg, mobile() ? { y: '100%', opacity: 1 } : { y: 40, opacity: 0 });
   });
 
