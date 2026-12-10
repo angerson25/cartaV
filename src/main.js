@@ -23,6 +23,7 @@ const $ = (s, root = document) => root.querySelector(s);
 const $$ = (s, root = document) => [...root.querySelectorAll(s)];
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const IMG = import.meta.env.BASE_URL + 'img/';
 
 /* ───────────────────────── utilidades ───────────────────────── */
 
@@ -59,7 +60,7 @@ const CUTOUT_RATIO = {
 };
 
 const imgTag = (name, cls, alt, sizes, eager = false) =>
-  `<img class="${cls}" src="/img/${name}.webp" srcset="/img/${name}-sm.webp 560w, /img/${name}.webp 1000w" sizes="${sizes}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async" />`;
+  `<img class="${cls}" src="${IMG}${name}.webp" srcset="${IMG}${name}-sm.webp 560w, ${IMG}${name}.webp 1000w" sizes="${sizes}" alt="${alt}" ${eager ? '' : 'loading="lazy"'} decoding="async" />`;
 
 const ICON_OUT = '<svg viewBox="0 0 14 14"><path d="M3 11L11 3M5 3h6v6"/></svg>';
 const ICON_PLUS = '<svg viewBox="0 0 14 14"><path d="M7 2v10M2 7h10"/></svg>';
@@ -299,7 +300,7 @@ const saveDone = (set) => {
 
 function thumbHtml(g) {
   if (g.kind === 'sketch') return `<span class="dl-thumb">${sketches[g.sketch]()}</span>`;
-  return `<span class="dl-thumb ${g.kind === 'cutout' ? 'is-cutout' : ''}"><img src="/img/${g.images[0]}-sm.webp" alt="" loading="lazy" /></span>`;
+  return `<span class="dl-thumb ${g.kind === 'cutout' ? 'is-cutout' : ''}"><img src="${IMG}${g.images[0]}-sm.webp" alt="" loading="lazy" /></span>`;
 }
 
 function renderList() {
@@ -727,11 +728,11 @@ function setupModal() {
     const main =
       g.kind === 'sketch'
         ? sketches[g.sketch]()
-        : `<img src="/img/${g.images[0]}.webp" alt="${giftAlt(g)}" data-main />`;
+        : `<img src="${IMG}${g.images[0]}.webp" alt="${giftAlt(g)}" data-main />`;
     const thumbs =
       g.kind !== 'sketch' && g.images.length > 1
         ? `<div class="md-thumbs">${g.images
-            .map((im, k) => `<button class="md-thumb ${k ? '' : 'is-active'}" type="button" data-thumb="${im}" aria-label="Foto ${k + 1}"><img src="/img/${im}-sm.webp" alt="" /></button>`)
+            .map((im, k) => `<button class="md-thumb ${k ? '' : 'is-active'}" type="button" data-thumb="${im}" aria-label="Foto ${k + 1}"><img src="${IMG}${im}-sm.webp" alt="" /></button>`)
             .join('')}</div>`
         : '';
     const notes = g.notes ? `<ul class="scent-notes">${g.notes.map((n) => `<li>${n}</li>`).join('')}</ul>` : '';
@@ -762,7 +763,7 @@ function setupModal() {
       opacity: 0,
       duration: 0.2,
       onComplete: () => {
-        img.src = `/img/${th.dataset.thumb}.webp`;
+        img.src = `${IMG}${th.dataset.thumb}.webp`;
         img.decode?.().catch(() => {}).finally(() => gsap.to(img, { opacity: 1, duration: 0.35 }));
       },
     });
@@ -801,13 +802,20 @@ function setupShare() {
   document.addEventListener('click', async (e) => {
     if (!e.target.closest('[data-share]')) return;
     const data = { title: 'Querido Niño Dios ✶', text: 'Mi carta al Niño Dios, con todo organizado:', url: location.origin + location.pathname };
-    try {
-      if (navigator.share) await navigator.share(data);
-      else {
-        await navigator.clipboard.writeText(data.url);
-        toast('Link copiado. Ya lo puedes mandar ✶');
+    if (navigator.share) {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
       }
-    } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(data.url);
+      toast('Link copiado. Ya lo puedes mandar ✶');
+    } catch {
+      toast('Copia el link de arriba y mándalo ✶');
+    }
   });
 }
 
