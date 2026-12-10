@@ -235,7 +235,6 @@ function renderChapters() {
           }
           if (g.id === 'ugg') opts = { figW: '560px', blob: 'rgba(200,150,100,.22)' };
           if (g.id === 'proteina') opts = { figW: '360px', blob: 'rgba(170,190,120,.28)' };
-          if (g.id === 'chaleco') opts = { figW: '420px' };
           if (g.id === 'collar') opts = { figW: '430px', noClip: true };
           const sparkles =
             g.id === 'collar'

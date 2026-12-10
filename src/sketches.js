@@ -16,58 +16,6 @@ const washFilter = (fid, seed = 8) => `
     <feGaussianBlur in="d" stdDeviation="0.8"/>
   </filter>`;
 
-/* ───────────────────────── Boceto: chaleco ───────────────────────── */
-export function vestSketch() {
-  const r = id('r'), w = id('w'), k = id('k'), c = id('c');
-  const body =
-    'M128 52 Q96 54 70 68 L64 78 C66 120 96 150 88 178 L84 318 L84 346 L236 346 L236 318 L232 178 C224 150 254 120 256 78 L250 68 Q224 54 192 52 Q160 88 128 52 Z';
-  let teeth = '';
-  for (let y = 78; y < 342; y += 5) {
-    const left = (y / 5) % 2 === 0;
-    teeth += `M${left ? 156.5 : 160} ${y} h3.5 `;
-  }
-  let rib = '';
-  for (let x = 90; x <= 230; x += 5.5) rib += `M${x} 321 V343 `;
-  return `
-  <svg class="sketch sketch-vest" viewBox="0 0 320 380" role="img" aria-label="Dibujo de un chaleco de punto con hombreras y cremallera">
-    <defs>
-      ${roughFilter(r, 2.2, 4)}
-      ${washFilter(w, 11)}
-      <pattern id="${k}" width="9" height="10" patternUnits="userSpaceOnUse">
-        <path d="M1.5 1.5 L4.5 8 L7.5 1.5" fill="none" stroke="#6d5a4b" stroke-width=".7" stroke-linecap="round"/>
-      </pattern>
-      <clipPath id="${c}"><path d="${body}"/></clipPath>
-    </defs>
-    <g class="wash">
-      <path d="${body}" transform="translate(5 4)" fill="#cbbda8" opacity=".75" filter="url(#${w})"/>
-      <path d="${body}" transform="translate(-3 -2)" fill="#d8ccb9" opacity=".55" filter="url(#${w})"/>
-    </g>
-    <g clip-path="url(#${c})" opacity=".42"><rect x="60" y="40" width="200" height="310" fill="url(#${k})"/></g>
-    <g class="ink" fill="none" stroke="#2b1d17" stroke-linecap="round" stroke-linejoin="round" filter="url(#${r})">
-      <path class="draw" d="${body}" stroke-width="2.2"/>
-      <path class="draw" d="M136 56 Q160 80 184 56" stroke-width="1.4"/>
-      <path class="draw" d="M72 80 C74 122 100 150 94 178" stroke-width="1.2"/>
-      <path class="draw" d="M248 80 C246 122 220 150 226 178" stroke-width="1.2"/>
-      <path class="draw" d="M84 318 L236 318" stroke-width="1.4"/>
-      <path d="${rib}" stroke-width=".8" opacity=".55"/>
-      <path class="draw" d="M160 72 L160 346" stroke-width="1.3"/>
-      <path d="${teeth}" stroke-width=".9" opacity=".8"/>
-      <rect x="155.5" y="70" width="9" height="16" rx="2.5" fill="#efe6d8" stroke-width="1.3"/>
-      <circle cx="160" cy="81" r="1.8" stroke-width="1"/>
-      <path d="M76 76 Q94 64 116 61" stroke-width="1" stroke-dasharray="3 3.5" opacity=".7"/>
-      <path d="M244 76 Q226 64 204 61" stroke-width="1" stroke-dasharray="3 3.5" opacity=".7"/>
-    </g>
-    <g class="labels" fill="none" stroke="#6E1423" stroke-width="1.3" stroke-linecap="round">
-      <path class="draw" d="M30 30 C44 36 52 46 62 60"/>
-      <path d="M54 56 L62 61 L60 51"/>
-      <path class="draw" d="M292 236 C266 230 196 230 168 226"/>
-      <path d="M176 221 L167 226 L176 232"/>
-    </g>
-    <text x="6" y="24" class="sk-label">hombreras</text>
-    <text x="236" y="256" class="sk-label">cremallera</text>
-  </svg>`;
-}
-
 /* ───────────────────────── Boceto: topos de esmeralda ───────────────────────── */
 export function studsSketch() {
   const r = id('r'), w = id('w'), g = id('g'), s = id('s'), g2 = id('g');
@@ -245,4 +193,4 @@ export const doodles = {
   circle: `<svg viewBox="0 0 200 80" preserveAspectRatio="none" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path class="draw" d="M120 8 C60 2 8 16 6 40 C4 66 70 76 120 72 C170 68 196 54 194 36 C192 16 150 6 96 10"/></svg>`,
 };
 
-export const sketches = { vest: vestSketch, studs: studsSketch };
+export const sketches = { studs: studsSketch };
