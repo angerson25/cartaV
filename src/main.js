@@ -76,18 +76,18 @@ function swatchHtml(colors) {
 
 function metaHtml(g) {
   const rows = [];
-  if (g.size) rows.push(['Talla', g.size]);
-  if (g.color) rows.push(['Color', swatchHtml(g.swatch) + `<span>${g.color}</span>`]);
-  if (g.price) rows.push(['Precio', formatPrice(g.price)]);
+  if (g.size) rows.push(['Talla', g.size, 'm-size']);
+  if (g.color) rows.push(['Color', swatchHtml(g.swatch) + `<span>${g.color}</span>`, 'm-color']);
+  if (g.price) rows.push(['Precio', formatPrice(g.price), 'm-price']);
   if (!rows.length) return '';
-  return `<dl class="gift-meta">${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  return `<dl class="gift-meta">${rows.map(([k, v, cls]) => `<div class="${cls}"><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
 }
 
-function actionsHtml(g, withDetails = true) {
-  const label = g.search ? 'Buscar dónde comprar' : 'Ver en la tienda';
+function actionsHtml(g, withDetails = true, short = false) {
+  const label = g.search ? (short ? 'Dónde comprar' : 'Buscar dónde comprar') : 'Ver en la tienda';
   return `<div class="gift-actions">
       <a class="btn btn-primary" href="${g.url}" target="_blank" rel="noopener">${label}<span class="btn-ico">${ICON_OUT}</span></a>
-      ${withDetails ? `<button class="btn btn-ghost" type="button" data-detail="${g.id}">Ver detalles</button>` : ''}
+      ${withDetails ? `<button class="btn btn-ghost" type="button" data-detail="${g.id}" aria-label="Ver más de ${g.name}">Ver más</button>` : ''}
     </div>`;
 }
 
@@ -100,7 +100,7 @@ function renderLetter() {
     <span class="letter-tape t1" aria-hidden="true"></span>
     <span class="letter-tape t2" aria-hidden="true"></span>
     <p class="letter-date write">${letter.date}</p>
-    <h1 class="letter-greet write">${letter.greeting}</h1>
+    <h2 class="letter-greet write">${letter.greeting}</h2>
     <div class="letter-body">
       ${letter.paragraphs.map((p) => `<p class="write">${p}</p>`).join('')}
       <p class="letter-intro write">${letter.listIntro}</p>
@@ -173,7 +173,7 @@ function infoHtml(g) {
 
 function chapterHead(c, count) {
   const [a, b] = c.title;
-  const countText = c.id === 'perfumes' ? '1 perfume · 2 opciones' : `${count} ${count === 1 ? 'regalo' : 'regalos'}`;
+  const countText = c.id === 'perfumes' ? 'uno de estos dos' : `${count} ${count === 1 ? 'regalo' : 'regalos'}`;
   return `
     <header class="chapter-head">
       <span class="chapter-num" aria-hidden="true">${c.numeral}</span>
@@ -201,7 +201,7 @@ function renderChapters() {
             <p class="gift-brand">${g.brand}</p>
             <p class="gift-desc">${g.desc}</p>
             <ul class="scent-notes" aria-label="Notas">${g.notes.map((n) => `<li>${n}</li>`).join('')}</ul>
-            ${actionsHtml(g, false)}
+            ${actionsHtml(g, false, true)}
           </div>`;
         return `
           <section class="chapter cloud" id="${c.id}" data-chapter="${c.id}" aria-label="${c.kicker}">
@@ -345,7 +345,7 @@ function buildGarland() {
   const svg = $('.garland');
   const W = svg.clientWidth || window.innerWidth;
   const mobile = W < 700;
-  const swoops = mobile ? 2 : 3;
+  const swoops = 2;
   const sag = mobile ? 46 : 70;
   const colors = ['#ffd77a', '#ff6b7f', '#6fe3b0', '#fff1c9', '#ffb347'];
   let d = `M -20 6`;
@@ -417,13 +417,18 @@ function heroTimeline() {
   // entrada al cargar
   gsap.from('.scene', { y: -60, opacity: 0, rotate: -4, duration: 1.6, ease: 'power3.out', delay: 0.15 });
   gsap.from('.garland .bulb', { opacity: 0, duration: 0.4, stagger: 0.05, delay: 0.6 });
-  gsap.from('.hero-hint, .hero-meta', { opacity: 0, y: 16, duration: 1, delay: 1.2, ease: 'power2.out' });
+  gsap.from('.hero-head > *', { opacity: 0, y: 22, duration: 1.1, stagger: 0.12, delay: 0.7, ease: 'power3.out' });
+  // la entrada anima a los hijos; el scroll anima a los contenedores (así no se pisan)
+  gsap.from('.hint-btn, .hero-meta > *', { opacity: 0, y: 16, duration: 1, delay: 1.2, ease: 'power2.out' });
 
+  // escala para que la hoja tape toda la pantalla, aunque el sobre no esté justo en el centro
   const coverScale = () => {
-    const r = letterCard.getBoundingClientRect();
-    const w = letterCard.offsetWidth || r.width;
-    const h = letterCard.offsetHeight || r.height;
-    return Math.max(window.innerWidth / w, window.innerHeight / h) * 1.12;
+    const r = env.getBoundingClientRect();
+    const w = letterCard.offsetWidth || r.width * 0.9;
+    const h = letterCard.offsetHeight || r.height * 0.88;
+    const dx = Math.abs(r.left + r.width / 2 - window.innerWidth / 2);
+    const dy = Math.abs(r.top + r.height * 0.49 - window.innerHeight / 2);
+    return Math.max((window.innerWidth + dx * 2) / w, (window.innerHeight + dy * 2) / h) * 1.08;
   };
 
   const tl = gsap.timeline({
@@ -431,7 +436,7 @@ function heroTimeline() {
     scrollTrigger: {
       trigger: hero,
       start: 'top top',
-      end: () => '+=' + Math.round(window.innerHeight * 2.7),
+      end: () => '+=' + Math.round(window.innerHeight * (window.innerWidth <= 860 ? 2.2 : 2.7)),
       pin: true,
       scrub: 0.8,
       invalidateOnRefresh: true,
@@ -444,6 +449,7 @@ function heroTimeline() {
   heroTrigger = tl.scrollTrigger;
 
   tl.to('.hero-hint', { opacity: 0, y: 24, duration: 0.6, ease: 'power1.out' }, 0)
+    .to('.hero-head', { opacity: 0, y: -30, duration: 0.8, ease: 'power1.in' }, 0)
     .to('.hero-meta', { opacity: 0, duration: 0.6 }, 0)
     // vuelta al sobre
     .to(front, { scaleX: 0, skewY: 5, duration: 1, ease: 'power2.in' }, 0.2)
@@ -466,8 +472,8 @@ function heroTimeline() {
     .to(letterCard, { yPercent: 0, scale: coverScale, borderRadius: 0, duration: 2.2 }, 6.5)
     .to('.el-content', { opacity: 0, duration: 0.8 }, 6.9)
     .to('.el-lines', { opacity: 0, duration: 1 }, 7.2)
-    .to(pin, { '--bg-o': 0, duration: 0.6, ease: 'none' }, 8.0)
-    .to(letterCard, { opacity: 0, duration: 1, ease: 'power1.inOut' }, 8.5)
+    .to(pin, { '--bg-o': 0, duration: 0.6, ease: 'none' }, 7.6)
+    .to(letterCard, { opacity: 0, duration: 1, ease: 'power1.inOut' }, 7.95)
     .to({}, { duration: 0.25 });
 
   const open = () => scrollToTarget(heroTrigger.end + 2, { duration: 3.4, offset: 0, easing: (t) => 1 - Math.pow(1 - t, 2.2) });
@@ -563,11 +569,12 @@ function chapterAnimations() {
     if (noteText) tl.fromTo(noteText, { clipPath: 'inset(-40% 100% -40% 0)' }, { clipPath: 'inset(-40% 0% -40% 0)', duration: 0.9, ease: 'power1.inOut' }, 1.05);
     if (draws.length) tl.to(draws, { drawSVG: '100%', duration: 0.5, stagger: 0.32, ease: 'power1.inOut' }, 1.35);
 
-    // parallax suave de la foto
+    // parallax suave de la foto (más corto en el celular, para que la nota no pise el texto)
+    const amp = (cutout ? 50 : 30) * (window.innerWidth <= 860 ? 0.5 : 1);
     gsap.fromTo(
       fig,
-      { y: cutout ? 50 : 30 },
-      { y: cutout ? -50 : -30, ease: 'none', scrollTrigger: { trigger: gift, start: 'top bottom', end: 'bottom top', scrub: true } }
+      { y: amp },
+      { y: -amp, ease: 'none', scrollTrigger: { trigger: gift, start: 'top bottom', end: 'bottom top', scrub: true } }
     );
   });
 
@@ -616,6 +623,7 @@ function topbarState() {
   const num = $('.tc-num', bar);
   const name = $('.tc-name', bar);
   const setChapter = (n, t) => {
+    bar.classList.toggle('has-chapter', n !== '✶');
     if (name.textContent === t) return;
     num.textContent = n;
     name.textContent = t;
@@ -918,6 +926,8 @@ function setupSend() {
 }
 
 /* ───────────────────────── arranque ───────────────────────── */
+
+if (finePointer) $('[data-hint-sub]').textContent = 'o baja con el scroll';
 
 renderLetter();
 renderMarquee();

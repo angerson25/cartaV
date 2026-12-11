@@ -35,6 +35,14 @@
       <!-- ─────────────── El sobre ─────────────── -->
       <section class="hero" id="inicio" aria-label="Sobre de la carta">
         <div class="hero-pin">
+          <div class="bokeh" aria-hidden="true">
+            <i style="--x:12%;--y:68%;--s:120px;--c:255,196,120;--d:11s"></i>
+            <i style="--x:84%;--y:26%;--s:90px;--c:255,140,150;--d:13s"></i>
+            <i style="--x:70%;--y:78%;--s:150px;--c:255,214,150;--d:15s"></i>
+            <i style="--x:22%;--y:22%;--s:70px;--c:150,230,190;--d:12s"></i>
+            <i style="--x:50%;--y:92%;--s:110px;--c:255,170,120;--d:14s"></i>
+            <i style="--x:94%;--y:60%;--s:60px;--c:255,236,190;--d:10s"></i>
+          </div>
           <svg class="garland" aria-hidden="true"></svg>
           <div class="hero-meta">
             <span>Navidad · 2026</span>
@@ -42,6 +50,11 @@
           </div>
 
           <div class="scene">
+            <div class="scene-stack">
+            <div class="hero-head">
+              <p class="hh-kicker">Para abrir antes del 24</p>
+              <h1 class="hh-title">Llegó carta <br /><em>al pesebre</em></h1>
+            </div>
             <div class="env-float">
               <div class="envelope">
                 <!-- frente -->
@@ -85,12 +98,13 @@
                 </div>
               </div>
             </div>
+            </div>
           </div>
 
           <div class="hero-hint">
             <button type="button" class="hint-btn" data-open-letter>
-              <span class="hint-text">Desliza para abrir la carta</span>
-              <span class="hint-line" aria-hidden="true"></span>
+              <span class="hint-pill"><span class="hint-dot" aria-hidden="true"></span>Abrir la carta</span>
+              <span class="hint-sub"><span class="hint-chev" aria-hidden="true"></span><span data-hint-sub>o desliza hacia arriba</span></span>
             </button>
           </div>
         </div>
@@ -126,7 +140,7 @@
         <div class="drawer-progress"><span data-done>0</span> de <span data-total>11</span> apartados <span class="dp-bar"><i></i></span></div>
         <div class="drawer-list" data-list-items></div>
         <footer class="drawer-foot">
-          <button class="btn btn-ghost" type="button" data-share>Compartir la carta</button>
+          <button class="btn btn-primary" type="button" data-share>Compartir la carta<span class="btn-ico"><svg viewBox="0 0 14 14"><path d="M7 9V1.5M4 4.2L7 1.2l3 3M2.5 7.5v4.2c0 .5.4.8.8.8h7.4c.5 0 .8-.3.8-.8V7.5"/></svg></span></button>
         </footer>
       </div>
     </dialog>
