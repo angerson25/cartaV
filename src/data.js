@@ -9,6 +9,7 @@ export const letter = {
   paragraphs: [
     'Te escribo con tiempo, para que no te coja la noche. Este año me porté bien… bueno, casi siempre, y eso también cuenta.',
     'Para no ponerte a trabajar de más, te dejé todo organizado: fotos, tallas, colores y el link de cada tienda. Así en el taller nadie se confunde.',
+    'Eso sí, nada de esto es una exigencia. Son ideas, para que no te toque adivinar. Con lo que llegue, así sea una sola cosa o algo que ni está en la lista, voy a estar feliz. Lo más bonito de la Navidad ya lo tengo: pasarla con los que quiero.',
     'Prometo dejarte natilla y buñuelos al lado del pesebre.',
   ],
   listIntro: 'Aquí va mi lista:',
@@ -95,12 +96,13 @@ export const gifts = [
     sub: 'Yellow',
     brand: 'Cozzzy',
     price: 79900,
-    size: 'L',
+    size: 'S',
     color: 'Rayas amarillas',
     desc: 'Camibuso de manga larga con botoncitos y short de cintura elástica, en rib lycrado suavecito a rayas.',
     note: 'las rayitas amarillas, esas',
+    flag: 'En talla S aparece agotada en la web: toca estar pendiente',
     images: ['gala-1', 'gala-2', 'gala-3'],
-    url: 'https://cozzzy.com.co/collections/short/products/gala-stripe-yellow?variant=67580372943167',
+    url: 'https://cozzzy.com.co/collections/short/products/gala-stripe-yellow?variant=67580372877631',
     tape: 'sky',
   },
   {
